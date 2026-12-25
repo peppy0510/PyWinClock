@@ -21,10 +21,12 @@ from zoneinfo import ZoneInfo
 
 from cities import CITY_BY_NAME
 from icons import add_cloud
-from utilities import CARD_RADIUS
-from utilities import PAGE_COLUMN
 from utilities import APP_NAME
+from utilities import CARD_RADIUS
 from utilities import Canvas
+from utilities import PAGE_COLUMN
+from utilities import draw_card_rim
+from utilities import fill_rounded
 from utilities import get_font
 from utilities import get_ink
 from utilities import get_ink_span
@@ -32,8 +34,6 @@ from utilities import get_page_scale
 from utilities import get_settings_path
 from utilities import get_text_top
 from utilities import get_text_width
-from utilities import draw_card_rim
-from utilities import fill_rounded
 from utilities import mix
 
 
