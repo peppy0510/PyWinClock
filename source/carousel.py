@@ -138,6 +138,14 @@ def leave(window):
     window.GetEventHandler().ProcessEvent(event)
 
 
+def let_go(window):
+    # wx hands the mouse back to it after the slide, and it would take the next click
+    window.ReleaseMouse()
+    event = wx.MouseCaptureLostEvent(window.GetId())
+    event.SetEventObject(window)
+    window.GetEventHandler().ProcessEvent(event)
+
+
 def ease_out(share):
     return 1.0 - (1.0 - share) ** 3
 
@@ -377,6 +385,9 @@ class Carousel(wx.EventFilter):
         self.origin = origin
         self.motion = [(time.monotonic(), wx.GetMousePosition().x)]
         page = self.book.GetCurrentPage()
+        held = wx.Window.GetCapture()
+        if held is not None:
+            let_go(held)
         leave(page)
         page.Update()
         self.show_slide((-1, 0, 1))
