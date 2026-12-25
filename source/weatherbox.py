@@ -57,6 +57,9 @@ NOW_ICON = 32
 NOW_TEMPERATURE = 18
 NOW_GAP = 10
 NOW_WORD_GAP = 8
+# the two rows of a narrow window, from the card's middle
+NOW_ROW = 9
+NOW_WORD_ROW = 19
 HOURLY_HEIGHT = 143
 HOURLY_TOP = 2
 # rows as the World page's: their height, a name over a note; the list scrolls when the
@@ -706,19 +709,36 @@ class WeatherBox(Canvas):
         reach_left, reach_right = get_icon_span(kind, forecast.day, NOW_ICON, theme)
         temperature_ink = get_ink_span(big, temperature)
         label_ink = get_ink_span(small, label)
-        block = (reach_left + reach_right + NOW_GAP +
-                 temperature_ink[1] - temperature_ink[0] + 1 + NOW_WORD_GAP +
-                 label_ink[1] - label_ink[0] + 1)
+        line = (reach_left + reach_right + NOW_GAP +
+                temperature_ink[1] - temperature_ink[0] + 1)
+        block = line + NOW_WORD_GAP + label_ink[1] - label_ink[0] + 1
+        room = right_start - left_end - 24
+        # a narrow window has no room for one line: the weather goes under the temperature
+        stacked = block > room
+        if stacked:
+            block = line
+        row = middle - NOW_ROW if stacked else middle
         left = round(x + (width - block) / 2)
         # clear of the columns in a narrow window
         left = max(left_end + 12, min(left, right_start - 12 - block))
         centre = left + reach_left
-        draw_weather_icon(gc, kind, centre, middle, NOW_ICON, theme, theme['face'],
+        draw_weather_icon(gc, kind, centre, row, NOW_ICON, theme, theme['face'],
                           forecast.day)
         text_left = centre + reach_right + NOW_GAP - temperature_ink[0]
-        top = self.get_centred_top([(big, 0)], middle)
+        top = self.get_centred_top([(big, 0)], row)
         self.draw_text(gc, temperature, text_left, top, NOW_TEMPERATURE, theme['text'],
                        bold=True)
+        if stacked:
+            gc.SetFont(note, wx.BLACK)
+            label = self.fit_text(gc, label, room)
+            label_ink = get_ink_span(note, label)
+            word = label_ink[1] - label_ink[0] + 1
+            label_left = round(left + (block - word) / 2)
+            label_left = max(left_end + 12, min(label_left, right_start - 12 - word))
+            self.draw_text(gc, label, label_left - label_ink[0],
+                           self.get_centred_top([(note, 0)], middle + NOW_WORD_ROW), 8,
+                           theme['text'])
+            return
         # the weather on the temperature's baseline
         label_left = text_left + temperature_ink[1] + 1 + NOW_WORD_GAP - label_ink[0]
         self.draw_text(gc, label, label_left, top + get_ink(big)[1] - get_ink(small)[1], 10,
