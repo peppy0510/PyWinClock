@@ -33,8 +33,8 @@ from utilities import get_ink
 from utilities import get_page_scale
 from utilities import shade
 from weatherbox import draw_moon
-from weatherbox import get_icon_span
 from weatherbox import draw_sun
+from weatherbox import get_icon_span
 
 
 DEFAULT_CITIES = ('Honolulu', 'Los Angeles', 'New York', 'UTC', 'Dubai')
