@@ -367,6 +367,7 @@ class CityList(Canvas):
         self.hold_until = 0.0
         self.timer = wx.Timer(self)
         self.Bind(wx.EVT_TIMER, self.on_animate)
+        self.Bind(wx.EVT_WINDOW_DESTROY, self.on_destroy)
         self.hovered = -1
         self.active = -1
         self.on_button = -1
@@ -376,6 +377,11 @@ class CityList(Canvas):
         self.Bind(wx.EVT_LEAVE_WINDOW, self.on_leave)
         self.Bind(wx.EVT_LEFT_UP, self.on_up)
         self.Bind(wx.EVT_SIZE, self.on_size)
+
+    def on_destroy(self, event):
+        # a beat after the window is gone crashes the app (0xc0000374)
+        self.timer.Stop()
+        event.Skip()
 
     def set_rows(self, rows):
         self.rows = rows
@@ -710,11 +716,16 @@ class CityPicker(Canvas):
         self.hold_until = 0.0
         self.timer = wx.Timer(self)
         self.Bind(wx.EVT_TIMER, self.on_animate)
+        self.Bind(wx.EVT_WINDOW_DESTROY, self.on_destroy)
         self.Bind(wx.EVT_MOUSEWHEEL, self.on_wheel)
         self.Bind(wx.EVT_MOTION, self.on_motion)
         self.Bind(wx.EVT_LEAVE_WINDOW, self.on_leave)
         self.Bind(wx.EVT_LEFT_UP, self.on_up)
         self.Bind(wx.EVT_SIZE, self.on_size)
+
+    def on_destroy(self, event):
+        self.timer.Stop()
+        event.Skip()
 
     def set_rows(self, rows):
         self.rows = rows
