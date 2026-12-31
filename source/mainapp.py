@@ -14,6 +14,8 @@ import time
 import wx
 import wx.adv
 
+import rootcerts  # noqa # https on a Windows just installed
+
 from carousel import Carousel
 from carousel import PageDots
 from clockbox import ClockBox
