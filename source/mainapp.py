@@ -131,12 +131,12 @@ class MainFrame(wx.Frame):
         # filled by apply_pages from the settings
         self.shown_pages = []
 
-        self.titlebar = TitleBar(self, theme, self.on_menu, self.toggle_maximize, hand=True)
+        self.titlebar = TitleBar(self, theme, self.on_menu, self.toggle_maximize)
         # before the menu, which opens over it
         self.updatebox = UpdateBox(self, theme, self.on_update_action)
         self.updater = Updater(settings, self.on_update_checked)
         self.release = None
-        self.sidemenu = SideMenu(self, theme, (SETTINGS_ITEM,), self.on_select, hand=True)
+        self.sidemenu = SideMenu(self, theme, (SETTINGS_ITEM,), self.on_select)
         apply_clip_siblings(self.book)
         apply_clip_siblings(self.updatebox)
         self.dots = PageDots(self, theme, len(PAGES), self.on_dot)
