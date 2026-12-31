@@ -29,4 +29,6 @@ Name: "{group}\PyWinClock"; Filename: "{app}\PyWinClock.exe"
 Name: "{commondesktop}\PyWinClock"; Filename: "{app}\PyWinClock.exe"
 
 [Run]
-Filename: "{app}\PyWinClock.exe"; Description: "Launch PyWinClock"; Flags: nowait postinstall skipifsilent
+; Explorer starts it with a clean environment. After an in-app update Setup has the one of the
+; old copy, and a onefile exe would look for that copy's files. makebuild.py renames {win}\name.exe
+Filename: "{%WINDIR}\explorer.exe"; Parameters: """{app}\PyWinClock.exe"""; Description: "Launch PyWinClock"; Flags: nowait postinstall skipifsilent
